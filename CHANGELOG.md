@@ -1,8 +1,35 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/moderation-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.3-alpha - 2026-12-08
+
+To update: run the migration `doctrine:migrations:diff` writes, which widens the identifier columns of the moderation
+tables to 36 characters; the rows already there keep their 32.
+
+### Changed
+
+- Reports, decisions, statements of reasons and member notes are identified by a UUID v7 from `symfony/uid`, now
+  required, in lowercase RFC 9562 form (36 characters, ordered by creation time) instead of 32 random hexadecimal
+  characters. `Identifiers::LENGTH` becomes 36 and the identifier columns of the moderation tables `VARCHAR(36)`; the
+  32 characters of a row written before are still read, `Identifiers::PATTERN` accepting both.
+- The pages of a statement of reasons and of a note to remove take `AdminController::ID`: `Requirement::UUID` of the
+  Routing component, or 32 hexadecimal characters.
+- `ext-sodium` is no longer required.
+
+### Deprecated
+
+- `AdminController::HEX`, which matches only the 32 hexadecimal characters of an identifier made before this version:
+  use `AdminController::ID`.
+
+### Fixed
+
+- The documentation names `phil/trust-levels-bundle`, not `phil/trust-levels`, as the package that brings the adapter
+  of `TrustedHiders`: the README, [Hooks](doc/hooks.md) and [Extension points](doc/extension-points.md).
 
 ## 0.3.2-alpha - 2026-12-01
 

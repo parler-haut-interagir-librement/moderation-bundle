@@ -44,7 +44,7 @@ the PHIL UX kit.
 | Export and erasure through `phil/privacy-bundle` | Implemented and tested |
 | DBAL tables on PostgreSQL, MySQL and SQLite, moments in UTC, ORM schema listener | Implemented and tested |
 | Watched words from `phil/watched-words` | Port only: `WordScreen`; the adapter comes with that package |
-| Trust levels from `phil/trust-levels` | Port only: `TrustedHiders`; the adapter comes with that package |
+| Trust levels from `phil/trust-levels-bundle` | Port only: `TrustedHiders`; the adapter comes with that package |
 | Reports on Fediverse content and the `Flag` activity | Not started |
 | The appeal of a decision, reviewed inside the bundle by another role than the one that decided | Not started: the statement of reasons links to the complaint page the site configures |
 
@@ -86,7 +86,7 @@ phil_moderation:
 
 ## Requirements
 
-PHP 8.5 or later with `ext-sodium`, Symfony 8.2 or later, Doctrine DBAL 4.5, Twig and Symfony UX Twig Component 3.7.
+PHP 8.5 or later, Symfony 8.2 or later, Doctrine DBAL 4.5, Twig and Symfony UX Twig Component 3.7.
 SecurityBundle for the pages of the moderation.
 
 ## Contributing
