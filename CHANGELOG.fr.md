@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=726e8a66b0ccbffd3b2cd491ffeb52654814dd8a54b7c2e246a75ca70051347a -->
+<!-- phil-dev source-sha256=4534b6f8a8e1166e744b2acfed4e5c3983dbeee56bcc023de46d302172aa588f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,12 +7,24 @@ Tous les changements notables de `phil/moderation-bundle` sont consignés dans c
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.4-alpha - 2026-12-11
 
-La prochaine version est la 0.3.3-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-twig-component`), pour son durcissement des requêtes auxquelles les composants
+  répondent ; les versions antérieures ne sont plus acceptées.
+- Refuse `easycorp/easyadmin-bundle` avant 5.11 quand il est installé, la 5.11 échappant la valeur formatée de
+  `ColorField` dans son attribut `title` et bornant le numéro de page d'un index ; les avis corrigés en 5.10.1 et 5.10.2
+  (GHSA-c5xv-2j99-45jj, GHSA-79rr-99xc-qph7, GHSA-h56q-w6ch-5948, GHSA-mfxg-4563-r7p4, GHSA-h72x-jh3r-wmqj) restent
+  exclus.
+
+## 0.3.3-alpha - 2026-12-08
 
 Pour mettre à jour : exécutez la migration qu'écrit `doctrine:migrations:diff`, qui élargit à 36 caractères les
 colonnes d'identifiants des tables de modération ; les lignes déjà présentes gardent leurs 32.
+
+### Sécurité
+
 
 ### Modifié
 
