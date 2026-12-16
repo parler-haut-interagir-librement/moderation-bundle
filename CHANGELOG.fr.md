@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=400cc544f8c507e1b676a1c6aca1f6214e55fee132d87a2e5e752fe810f1f709 -->
+<!-- phil-dev source-sha256=8666297ea00516749fc604f95598ccb19e1577ff2d31a166f962ef6b565cfd9c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/moderation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.6-alpha - 2026-12-16
+
+### Sécurité
+
+- Un masquage temporaire ne peut plus laisser un contenu masqué hors de la file de modération.
+  `TemporaryHides::hide()` masquait le contenu avant de déposer son signalement, si bien qu'un commentaire que le
+  signalement refusait, ou un signalement qui ne pouvait être enregistré, laissait le contenu masqué sans signalement à
+  examiner. Le signalement est maintenant construit et mis en file d'abord, puis le contenu masqué : un commentaire
+  refusé ne change rien, et un masquage qui échoue laisse un signalement ouvert sur un contenu encore montré.
+- Exige `symfony/http-foundation`, `symfony/http-kernel`, `symfony/routing`, `symfony/security-core` et
+  `symfony/serializer` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions
+  antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-foundation` `CVE-2026-149603` (élevé),
+  `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
+  `CVE-2026-151222` et `CVE-2026-150267` ; `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`,
+  `CVE-2026-149623`, `CVE-2026-149630`, `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ;
+  `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621` ; `symfony/security-core`
+  `CVE-2026-149612`, `CVE-2026-151742` et `CVE-2026-149627` ; `symfony/serializer` `CVE-2026-149609` (élevé),
+  `CVE-2026-149611` (élevé), `CVE-2026-149613` (élevé), `CVE-2026-149614` (élevé), `CVE-2026-151725` (élevé),
+  `CVE-2026-149615` et `CVE-2026-149636`.
 
 ## 0.3.5-alpha - 2026-12-15
 
