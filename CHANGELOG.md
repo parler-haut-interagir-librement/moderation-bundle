@@ -6,6 +6,52 @@ All notable changes to `phil/moderation-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-18
+
+To update: run the migration `doctrine:migrations:diff` writes, which creates the tables `phil_moderation_appeal` and
+`phil_moderation_deferral`. An application with its own `ReportRepository` or `DecisionRepository` follows the changed
+signatures below.
+
+### Added
+
+- The appeal of a decision, as article 20 of the European Digital Services Act asks: the member a decision restricted
+  appeals it from the page of its statement of reasons, once, within `appeals.window` days (183 by default and at the
+  least). Another role than the one that decided resolves it, never the moderator who decided: `Appeals::resolve()`
+  refuses them. A reversed hiding or removal restores the content and is kept in the history under the reviewer's role;
+  the member reads the outcome and the answer, never the reviewer's name. Pages `phil_moderation_appeals`,
+  `phil_moderation_appeal` and `phil_moderation_statement_appeal`; events `AppealFiled` and `AppealResolved`;
+  `appeals: false` turns them off.
+- Hiding for review after reports: with `review_hold.reports` set (off by default), the report that brings the open
+  reports from distinct members to that number hides the content until a moderator reviews it, with a report of source
+  `review_threshold` and the reason most reports gave. Its author reads that reason through
+  `phil_moderation_review_hold()` and `@PhilModeration/_review_hold.html.twig`; nobody else does. Event
+  `ContentHeldForReview`.
+- Deferred reports: a moderator sets the open reports of a target aside until a date within 90 days, with a motive;
+  the target leaves the queue and comes back on its own, or on `Deferrals::resume()`, a decision or a hiding for
+  review. Form on the page of a target; event `ReportsDeferred`.
+- The export of a member holds their appeals and the reports they deferred; the erasure deletes their appeals and takes
+  them out of the appeals they resolved and of the deferrals they made.
+
+### Changed
+
+- `ReportRepository::queue()` and `countOpenTargets()` take the moment past which a deferred target waits outside the
+  queue, and `DecisionRepository` gains `find()`.
+
+- The development requirements take `phil/notifications-bundle` 0.7, the minor version published on 2026-12-16, and no
+  earlier one.
+- The development requirements take `phil/ux-kit-bundle`, the new name of `phil/ux-kit`, which the suggestions name too.
+
+### Security
+
+- The erasure of a member takes the comment they wrote off the reports they made, with their name: the comment, theirs
+  and given to them by the export, stayed in `phil_moderation_report`. A test reads the raw rows of every table after an
+  erasure, with `AssertsRawErasure` of `phil/privacy-bundle`.
+- Requires `symfony/ux-twig-component` 3.9.1: the security release of Symfony UX of 2026-12-16 pairs it with the patched
+  `symfony/ux-live-component`, which requires it, and earlier versions are no longer accepted.
+  `symfony/ux-twig-component` has no advisory of its own; the advisories of `symfony/ux-live-component` it goes with:
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` and
+  `CVE-2026-153407`.
+
 ## 0.3.6-alpha - 2026-12-16
 
 ### Security

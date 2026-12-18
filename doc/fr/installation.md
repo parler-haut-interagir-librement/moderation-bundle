@@ -1,9 +1,9 @@
-<!-- phil-dev source-sha256=82cf65d5e32de41729ee18cb2d9ba1750d57332c904fce9b1037546318a0fc96 -->
+<!-- phil-dev source-sha256=0e99bba78ef8a3af383ce4df009d94dfb7e9fe64afa3801a25b1a3b05185073a -->
 # Installation
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente, Symfony 8.2 ou une version plus récente, Doctrine DBAL 4.5, Twig
+PHP 8.5 ou une version plus récente, Symfony 8.2.2 ou une version plus récente, Doctrine DBAL 4.5, Twig
 3.21 et Symfony UX Twig Component 3.7. La protection CSRF de FrameworkBundle doit être activée. Les pages de la
 modération ont besoin de SecurityBundle ; sans lui, le formulaire de signalement et le journal répondent toujours, et
 personne n'est modérateur. Le mode d'incident vient avec
@@ -25,7 +25,7 @@ La recette du bundle l'enregistre et écrit `config/packages/phil_moderation.yam
 
 ## Les tables
 
-Le bundle ajoute ses cinq tables au schéma que l'ORM génère pour sa connexion ; générez la migration :
+Le bundle ajoute ses sept tables au schéma que l'ORM génère pour sa connexion ; générez la migration :
 
 ```sh
 php bin/console doctrine:migrations:diff
@@ -44,6 +44,8 @@ listés pour `ann`, et un signalement de la cible `post:Abc` jamais clos avec le
 | `phil_moderation_note` | `id`, `member`, `author` |
 | `phil_moderation_sandbox` | `member` |
 | `phil_moderation_statement` | `id`, `decision_id`, `recipient`, `target_type`, `target_id` |
+| `phil_moderation_appeal` | `id`, `decision_id`, `target_type`, `target_id`, `appellant`, `reviewer` |
+| `phil_moderation_deferral` | `target_type`, `target_id`, `deferred_by` |
 
 Sur MySQL et MariaDB, ces colonnes prennent le jeu de caractères `utf8mb4` et la collation `utf8mb4_bin`, selon la
 plateforme de la connexion : la collation par défaut de MySQL 8, `utf8mb4_0900_ai_ci`, ignore la casse et les accents.
@@ -91,14 +93,14 @@ Les gabarits dessinent leurs éléments avec les recettes du kit PHIL UX, instal
 Toolkit ; rien n'est produit à partir de `vendor/` :
 
 ```sh
-php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install native-select --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install native-select --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 Les recettes ont les noms, les props et les blocs du kit Shadcn du Toolkit : un site sous Tailwind les installe donc

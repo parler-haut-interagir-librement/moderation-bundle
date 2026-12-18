@@ -2,7 +2,7 @@
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2 or later, Doctrine DBAL 4.5, Twig 3.21 and Symfony UX Twig Component
+PHP 8.5 or later, Symfony 8.2.2 or later, Doctrine DBAL 4.5, Twig 3.21 and Symfony UX Twig Component
 3.7. FrameworkBundle's CSRF protection has to be on. The pages of the moderation need SecurityBundle; without it, the
 report form and the journal still answer, and nobody is a moderator. The incident mode comes with
 `phil/incident-mode-bundle` 0.1.1 or later ([Incident mode](incident-mode.md)).
@@ -23,7 +23,7 @@ The recipe of the bundle registers it and writes `config/packages/phil_moderatio
 
 ## The tables
 
-The bundle adds its five tables to the schema the ORM generates for its connection; generate the migration:
+The bundle adds its seven tables to the schema the ORM generates for its connection; generate the migration:
 
 ```sh
 php bin/console doctrine:migrations:diff
@@ -42,6 +42,8 @@ report of the target `post:Abc` never closed with the reports of `post:abc`.
 | `phil_moderation_note` | `id`, `member`, `author` |
 | `phil_moderation_sandbox` | `member` |
 | `phil_moderation_statement` | `id`, `decision_id`, `recipient`, `target_type`, `target_id` |
+| `phil_moderation_appeal` | `id`, `decision_id`, `target_type`, `target_id`, `appellant`, `reviewer` |
+| `phil_moderation_deferral` | `target_type`, `target_id`, `deferred_by` |
 
 On MySQL and MariaDB, these columns take the `utf8mb4` character set and the `utf8mb4_bin` collation, given the
 connection's platform: the default collation of MySQL 8, `utf8mb4_0900_ai_ci`, folds case and accents. PostgreSQL's
@@ -87,14 +89,14 @@ The templates draw their parts with recipes of the PHIL UX kit, installed in the
 Toolkit; nothing is rendered from `vendor/`:
 
 ```sh
-php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install native-select --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install native-select --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 The recipes have the names, props and blocks of the Shadcn kit of the Toolkit, so a site on Tailwind installs them

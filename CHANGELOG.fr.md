@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8666297ea00516749fc604f95598ccb19e1577ff2d31a166f962ef6b565cfd9c -->
+<!-- phil-dev source-sha256=3136dcd0746cc993fa1ad1c66406eaa4d3a2e71000ba9d6c8f3d6f9172737486 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,53 @@
 Tous les changements notables de `phil/moderation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-18
+
+Pour mettre à jour : exécutez la migration qu'écrit `doctrine:migrations:diff`, qui crée les tables
+`phil_moderation_appeal` et `phil_moderation_deferral`. Une application qui a son propre `ReportRepository` ou
+`DecisionRepository` suit les signatures modifiées ci-dessous.
+
+### Ajouté
+
+- La contestation d'une décision, comme le demande l'article 20 du règlement européen sur les services numériques : le
+  membre qu'une décision a restreint la conteste depuis la page de son exposé des motifs, une fois, dans les
+  `appeals.window` jours (183 par défaut et au moins). Un autre rôle que celui qui a décidé la tranche, jamais le
+  modérateur qui a décidé : `Appeals::resolve()` les refuse. Un masquage ou un retrait annulé rétablit le contenu et
+  reste dans l'historique sous le rôle de l'examinateur ; le membre lit l'issue et la réponse, jamais le nom de
+  l'examinateur. Pages `phil_moderation_appeals`, `phil_moderation_appeal` et `phil_moderation_statement_appeal` ;
+  événements `AppealFiled` et `AppealResolved` ; `appeals: false` les désactive.
+- Le masquage pour examen après des signalements : avec `review_hold.reports` (désactivé par défaut), le signalement qui
+  porte à ce nombre les signalements ouverts de membres distincts masque le contenu jusqu'à l'examen d'un modérateur,
+  avec un signalement de source `review_threshold` et la raison que la plupart des signalements ont donnée. Son auteur
+  lit cette raison par `phil_moderation_review_hold()` et `@PhilModeration/_review_hold.html.twig` ; personne d'autre.
+  Événement `ContentHeldForReview`.
+- Les signalements ajournés : un modérateur met de côté les signalements ouverts d'une cible jusqu'à une date dans les
+  90 jours, avec un motif ; la cible quitte la file et revient d'elle-même, ou par `Deferrals::resume()`, une décision
+  ou un masquage pour examen. Formulaire sur la page d'une cible ; événement `ReportsDeferred`.
+- L'export d'un membre contient ses contestations et les signalements qu'il a ajournés ; l'effacement supprime ses
+  contestations et le retire de celles qu'il a tranchées et des ajournements qu'il a faits.
+
+### Modifié
+
+- `ReportRepository::queue()` et `countOpenTargets()` prennent le moment après lequel une cible ajournée attend hors de
+  la file, et `DecisionRepository` gagne `find()`.
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.7, la version mineure publiée le 2026-12-16,
+  et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+
+### Sécurité
+
+- L'effacement d'un membre retire, avec son nom, le commentaire qu'il a écrit des signalements qu'il a faits : ce
+  commentaire, le sien et que l'export lui donne, restait dans `phil_moderation_report`. Un test lit les lignes brutes de
+  chaque table après un effacement, avec `AssertsRawErasure` de `phil/privacy-bundle`.
+- Exige `symfony/ux-twig-component` en 3.9.1 : la version de sécurité de Symfony UX du 2026-12-16 l'associe au
+  `symfony/ux-live-component` corrigé, qui l'exige, et les versions antérieures ne sont plus acceptées.
+  `symfony/ux-twig-component` n'a pas d'avis propre ; les avis de `symfony/ux-live-component` qu'il accompagne :
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` et
+  `CVE-2026-153407`.
 
 ## 0.3.6-alpha - 2026-12-16
 

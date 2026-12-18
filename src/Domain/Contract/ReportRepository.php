@@ -34,7 +34,8 @@ interface ReportRepository
     public function openBy(TargetReference $target, MemberId $reporter): ?Report;
 
     /**
-     * The targets with open reports, the earliest report first, of the types given or of every type.
+     * The targets with open reports, the earliest report first, of the types given or of every type; given a moment,
+     * without the targets deferred past it.
      *
      * @param positive-int     $limit
      * @param non-negative-int $offset
@@ -44,14 +45,14 @@ interface ReportRepository
      *
      * @phpstan-impure
      */
-    public function queue(int $limit, int $offset = 0, array $types = []): array;
+    public function queue(int $limit, int $offset = 0, array $types = [], ?DateTimeImmutable $now = null): array;
 
     /**
      * @param list<string> $types
      *
      * @phpstan-impure
      */
-    public function countOpenTargets(array $types = []): int;
+    public function countOpenTargets(array $types = [], ?DateTimeImmutable $now = null): int;
 
     /**
      * Closes the reports open on the target with the decision.
@@ -75,7 +76,8 @@ interface ReportRepository
     public function madeBy(MemberId $reporter): array;
 
     /**
-     * Removes the member from the reports they made, which stay without a reporter.
+     * Removes the member and the comment they wrote from the reports they made, which stay without a reporter: the
+     * comment is theirs, and the export gives it to them.
      *
      * @return int how many were changed
      */
