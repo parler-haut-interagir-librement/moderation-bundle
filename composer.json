@@ -38,14 +38,14 @@
         "symfony/translation-contracts": "^3.8",
         "symfony/uid": "^8.2",
         "symfony/ux-twig-component": "^3.9.1",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
         "easycorp/easyadmin-bundle": "^5.11.2",
         "phil/incident-mode": "^0.2@dev",
-        "phil/incident-mode-bundle": "^0.1@dev",
+        "phil/incident-mode-bundle": "^0.2@dev",
         "phil/notifications-bundle": "^0.7@dev",
         "phil/privacy-bundle": "^0.6@dev",
         "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
@@ -73,7 +73,7 @@
         "phil/incident-mode-bundle": "For its incident mode offered in the queue to the role of its administration, and proposed when reports surge",
         "phil/notifications-bundle": "To tell a member a statement of reasons is addressed to them",
         "phil/privacy-bundle": "For the moderation's records of a member in the export and the erasure of their data",
-        "phil/ux-kit-bundle": "For the recipes the templates draw — Alert, Badge, Button, Field, Input, NativeSelect, Table, Textarea —, through the Symfony UX Toolkit"
+        "phil/ux-kit-bundle": "For the recipes the templates draw — Alert, Badge, Button, Field, Input, Select, Table, Textarea —, through the Symfony UX Toolkit"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -89,7 +89,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.4.x-dev"
+            "dev-main": "0.5.x-dev"
         }
     }
 }

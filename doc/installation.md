@@ -2,7 +2,7 @@
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2.2 or later, Doctrine DBAL 4.5, Twig 3.21 and Symfony UX Twig Component
+PHP 8.5 or later, Symfony 8.2.2 or later, Doctrine DBAL 4.5, Twig 3.32.1 and Symfony UX Twig Component
 3.7. FrameworkBundle's CSRF protection has to be on. The pages of the moderation need SecurityBundle; without it, the
 report form and the journal still answer, and nobody is a moderator. The incident mode comes with
 `phil/incident-mode-bundle` 0.1.1 or later ([Incident mode](incident-mode.md)).
@@ -94,13 +94,12 @@ php bin/console ux:install badge --kit=github.com/parler-haut-interagir-libremen
 php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
-php bin/console ux:install native-select --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install select --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
-The recipes have the names, props and blocks of the Shadcn kit of the Toolkit, so a site on Tailwind installs them
-from `github.com/parler-haut-interagir-librement/ux-kit-shadcn` instead. They are found under the components
+They are found under the components
 subdirectory of the `ux_toolkit` configuration; in an environment where the Toolkit is not enabled, repeat it in the
 option `kit_subdirectory`.
 

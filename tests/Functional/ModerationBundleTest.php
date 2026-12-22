@@ -74,7 +74,7 @@ final class ModerationBundleTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('value="spam">Spam</option>', $html);
         self::assertStringContainsString('Personal information', $html);
-        self::assertStringContainsString('data-slot="native-select"', $html);
+        self::assertStringContainsString('data-slot="select"', $html);
         self::assertStringNotContainsString('Hide until reviewed', $html);
         self::assertStringNotContainsString('Sign-ups are suspended.', $html);
 
@@ -304,7 +304,8 @@ final class ModerationBundleTest extends WebTestCase
         $this->client->request('POST', '/admin/moderation/entry', ['type' => 'forum.post', 'id' => '1', 'action' => 'hide', 'reason' => str_repeat('é', 501), '_token' => $token], server: $this->as('mod-1'));
         self::assertResponseStatusCodeSame(422);
         self::assertStringContainsString('A public reason has at most 500 characters.', (string) $this->client->getResponse()->getContent());
-        self::assertStringContainsString('data-slot="alert"', (string) $this->client->getResponse()->getContent());
+        // Rendered with the page the form posted, the refusal is read in its flow: no live role.
+        self::assertStringContainsString('<div data-slot="alert" class="isDanger">', (string) $this->client->getResponse()->getContent());
 
         $keeper = $this->adminToken('keeper');
         $this->client->request('GET', '/admin/moderation/entry?type=forum.post&id=1', server: $this->as('keeper'));
@@ -361,6 +362,7 @@ final class ModerationBundleTest extends WebTestCase
         $this->client->request('GET', '/admin/moderation/', server: $this->as('admin-1'));
         $queue = (string) $this->client->getResponse()->getContent();
         self::assertStringContainsString('Reports are surging.', $queue);
+        self::assertStringContainsString('<div data-slot="alert" class="isDanger">', $queue);
         self::assertStringContainsString('<a href="/admin/incidents/">Start the incident mode</a>', $queue);
         self::assertStringContainsString('You act as administrator.', $queue);
 

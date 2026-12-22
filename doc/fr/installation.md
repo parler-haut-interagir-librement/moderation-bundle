@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0e99bba78ef8a3af383ce4df009d94dfb7e9fe64afa3801a25b1a3b05185073a -->
+<!-- phil-dev source-sha256=c65ba6bacbd51bee5a0cc934645e9a0d6795fecd22596af6a7a5438dd438cde8 -->
 # Installation
 
 ## Prérequis
@@ -98,13 +98,12 @@ php bin/console ux:install badge --kit=github.com/parler-haut-interagir-libremen
 php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install input --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
-php bin/console ux:install native-select --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install select --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
-Les recettes ont les noms, les props et les blocs du kit Shadcn du Toolkit : un site sous Tailwind les installe donc
-depuis `github.com/parler-haut-interagir-librement/ux-kit-shadcn`. Elles se trouvent sous le sous-répertoire des
+Elles se trouvent sous le sous-répertoire des
 composants de la configuration `ux_toolkit` ; dans un environnement où le Toolkit n'est pas activé, répétez-le dans
 l'option `kit_subdirectory`.
 

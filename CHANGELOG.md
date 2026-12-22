@@ -6,6 +6,24 @@ All notable changes to `phil/moderation-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2026-12-22
+
+### Changed
+
+- **Break.** The pages draw the `Select` recipe of `phil/ux-kit-bundle` where they drew `NativeSelect`, which the kit
+  merged into it: install `select` in place of `native-select`. The control is the same `select`, under the `data-slot`
+  `select`, its options under `select-option`.
+- The alerts take the new `Alert` of `phil/ux-kit-bundle`: the refusal of a form and the surge of reports in
+  `danger` instead of `destructive`; rendered with the page, none takes a live role any longer (`alert` or `status`).
+- The development requirements take `phil/incident-mode-bundle` 0.2, the minor version released with it, and no earlier
+  one.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.4.0-alpha - 2026-12-18
 
 To update: run the migration `doctrine:migrations:diff` writes, which creates the tables `phil_moderation_appeal` and

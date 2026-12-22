@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3136dcd0746cc993fa1ad1c66406eaa4d3a2e71000ba9d6c8f3d6f9172737486 -->
+<!-- phil-dev source-sha256=53393de42566952d4579fae0b5619fd42b2cba49c250259ef07214b6eeb26cf8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/moderation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-22
+
+### Modifié
+
+- **Rupture.** Les pages dessinent la recette `Select` de `phil/ux-kit-bundle` là où elles dessinaient
+  `NativeSelect`, que le kit y a fondue : installer `select` au lieu de `native-select`. Le contrôle est le même
+  `select`, sous le `data-slot` `select`, ses options sous `select-option`.
+- Les alertes prennent le nouvel `Alert` de `phil/ux-kit-bundle` : le refus d'un formulaire et l'afflux de
+  signalements en `danger` au lieu de `destructive` ; rendues avec la page, aucune ne prend plus de rôle live (`alert`
+  ou `status`).
+- Les dépendances de développement prennent `phil/incident-mode-bundle` 0.2, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.4.0-alpha - 2026-12-18
 
