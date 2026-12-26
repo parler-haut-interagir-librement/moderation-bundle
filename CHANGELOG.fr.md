@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=53393de42566952d4579fae0b5619fd42b2cba49c250259ef07214b6eeb26cf8 -->
+<!-- phil-dev source-sha256=0aa164633dc7e27302e825253c07e03c21a0a55c6f11db0de408fd784f22e271 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/moderation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.8, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Refuse `phil/notifications-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.5.0-alpha - 2026-12-22
 
