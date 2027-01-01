@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9726a6db78b4f1174dc12e78021307861f97fc3a8980738c3fadb1d0e97bdb3c -->
+<!-- phil-dev source-sha256=351f3a2f6aa08f653d452769bc04c7460e080bb20199659d466a8ff138c06b93 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/moderation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.1-alpha - 2027-01-01
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/notifications-bundle` 0.10, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.9.
+
+### Corrigé
+
+- Un numéro de page trop grand pour un entier dans l'adresse, `?page=99999999999999999999`, se lit de nouveau comme la
+  page la plus lointaine : le Serializer de Symfony 8.2.3 le refuse, et la première page s'affichait.
 
 ## 0.6.0-alpha - 2026-12-29
 
